@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>González y Carmona Abogados — Despacho Jurídico</title>
+<meta name="description" content="Despacho de abogados especializado en derecho civil, penal, corporativo, laboral y familiar. Más de 20 años de experiencia jurídica en México.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VARIABLES & RESET
+   ============================================================ */
+:root {
+  --gold:        #C9A84C;
+  --gold-light:  #E2C47A;
+  --gold-dark:   #9A7535;
+  --obsidian:    #0A0A0A;
+  --dark-1:      #111111;
+  --dark-2:      #181818;
+  --dark-3:      #222222;
+  --dark-4:      #2C2C2C;
+  --cream:       #F5F0E8;
+  --cream-muted: #C8BFA8;
+  --text-muted:  #888880;
+  --border:      rgba(201,168,76,0.18);
+  --border-soft: rgba(255,255,255,0.06);
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:  'Jost', sans-serif;
+
+  --nav-h: 72px;
+  --section-pad: 8rem 2rem;
+  --max-w: 1100px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--obsidian);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 38px; height: 38px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
+}
+
+body:hover .cursor { opacity: 1; }
+
+a, button { cursor: none; }
+
+/* Grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+img { max-width: 100%; display: block; }
+
+::selection { background: var(--gold-dark); color: var(--cream); }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark-1); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3rem;
+  transition: background 0.4s, border-color 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+}
+
+.nav-logo-main {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.nav-logo-sub {
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--cream-muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-dark);
+  padding: 10px 24px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 400;
+  transition: background 0.3s, color 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--obsidian);
+}
+
+/* Mobile menu toggle */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--gold-light);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#inicio {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10rem 3rem 6rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--obsidian);
+}
+
+/* Líneas geométricas decorativas */
+#inicio::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 55%;
+  height: 100%;
+  background:
+    linear-gradient(135deg, transparent 60%, rgba(201,168,76,0.04) 100%);
+  pointer-events: none;
+}
+
+.hero-lines {
+  position: absolute;
+  top: 0; right: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-line {
+  position: absolute;
+  background: linear-gradient(180deg, transparent, rgba(201,168,76,0.15), transparent);
+  width: 1px;
+  height: 100%;
+  animation: lineAnim 4s ease-in-out infinite;
+}
+
+.hero-line:nth-child(1) { right: 20%; animation-delay: 0s; }
+.hero-line:nth-child(2) { right: 35%; animation-delay: 1s; opacity: 0.5; }
+.hero-line:nth-child(3) { right: 50%; animation-delay: 2s; opacity: 0.3; }
+
+@keyframes lineAnim {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* Escudo/logo grande decorativo */
+.hero-emblem {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 340px;
+  height: 340px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.hero-emblem svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: fadeInLeft 1s 0.2s both;
+}
+
+.hero-tag::before {
+  content: '';
+  display: block;
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+
+.hero-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+  animation: fadeInLeft 1s 0.35s both;
+}
+
+.hero-h1 em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-h1-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 2.5rem;
+  animation: fadeInLeft 1s 0.45s both;
+}
+
+.hero-desc {
+  max-width: 480px;
+  font-size: 15px;
+  color: var(--cream-muted);
+  line-height: 1.9;
+  margin-bottom: 3rem;
+  font-weight: 300;
+  animation: fadeInLeft 1s 0.6s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  animation: fadeInLeft 1s 0.75s both;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--obsidian);
+  border: none;
+  padding: 16px 36px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.3s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-100%);
+  transition: transform 0.4s;
+}
+
+.btn-gold:hover::after { transform: translateX(0); }
+.btn-gold:hover { transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--cream-muted);
+  border: none;
+  padding: 16px 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 400;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.3s, gap 0.3s;
+}
+
+.btn-outline:hover { color: var(--gold-light); gap: 16px; }
+
+.btn-outline::after {
+  content: '→';
+  font-size: 16px;
+  transition: transform 0.3s;
+}
+
+/* Stats */
+.hero-stats {
+  position: absolute;
+  bottom: 4rem;
+  left: 3rem;
+  display: flex;
+  gap: 4rem;
+  animation: fadeInLeft 1s 0.9s both;
+}
+
+.stat-item { text-align: left; }
+
+.stat-num {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--gold-light);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 4rem;
+  right: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 1s 1.2s both;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(180deg, transparent, var(--gold));
+  animation: scrollDown 2s ease-in-out infinite;
+}
+
+.scroll-text {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  writing-mode: vertical-rl;
+}
+
+@keyframes scrollDown {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0 3rem;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.ornament-diamond {
+  width: 8px; height: 8px;
+  background: var(--gold-dark);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   NOSOTROS
+   ============================================================ */
+#nosotros {
+  padding: var(--section-pad);
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--gold);
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4.5vw, 60px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.nosotros-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+  margin-top: 4rem;
+}
+
+.nosotros-text p {
+  font-size: 15px;
+  color: var(--cream-muted);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+
+.nosotros-text p:first-of-type {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.7;
+}
+
+.values-list {
+  list-style: none;
+  margin-top: 2rem;
+}
+
+.values-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 14px;
+  color: var(--cream-muted);
+  transition: color 0.3s;
+}
+
+.values-list li:hover { color: var(--cream); }
+
+.values-list li::before {
+  content: '◆';
+  color: var(--gold);
+  font-size: 8px;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+/* Placa decorativa */
+.nosotros-plaque {
+  background: var(--dark-2);
+  border: 1px solid var(--border);
+  padding: 3rem;
+  position: relative;
+}
+
+.nosotros-plaque::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 1px solid rgba(201,168,76,0.08);
+  pointer-events: none;
+}
+
+.plaque-quote {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.plaque-quote::before {
+  content: '\201C';
+  font-size: 60px;
+  color: var(--gold-dark);
+  line-height: 0;
+  display: block;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.plaque-author {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.plaque-author span {
+  color: var(--gold);
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-transform: none;
+}
+
+/* Timeline fundación */
+.timeline {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 2rem;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-year {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--gold);
+  min-width: 44px;
+  padding-top: 2px;
+}
+
+.timeline-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   SERVICIOS
+   ============================================================ */
+#servicios {
+  padding: var(--section-pad);
+  background: var(--dark-1);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+#servicios .inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.servicios-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+  gap: 2rem;
+}
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-soft);
+}
+
+.service-card {
+  background: var(--dark-1);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+  cursor: default;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.5s;
+}
+
+.service-card:hover { background: var(--dark-2); }
+.service-card:hover::before { width: 100%; }
+
+.service-number {
+  font-family: var(--font-serif);
+  font-size: 52px;
+  font-weight: 300;
+  color: rgba(201,168,76,0.1);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  transition: color 0.4s;
+}
+
+.service-card:hover .service-number {
+  color: rgba(201,168,76,0.2);
+}
+
+.service-icon {
+  width: 40px; height: 40px;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+
+.service-name {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.service-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.service-sub {
+  list-style: none;
+}
+
+.service-sub li {
+  font-size: 12px;
+  color: rgba(200,191,168,0.5);
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.service-sub li::before {
+  content: '—';
+  color: var(--gold-dark);
+  font-size: 10px;
+}
+
+/* ============================================================
+   CONTACTO
+   ============================================================ */
+#contacto {
+  padding: var(--section-pad);
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 6rem;
+  margin-top: 4rem;
+}
+
+.contact-info-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 2rem;
+  line-height: 1.3;
+}
+
+.contact-detail {
+  margin-bottom: 2rem;
+}
+
+.contact-detail-label {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+.contact-detail-val {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--cream);
+  font-weight: 300;
+}
+
+.contact-detail-val a {
+  color: var(--cream);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.contact-detail-val a:hover { color: var(--gold-light); }
+
+.contact-divider {
+  width: 40px; height: 1px;
+  background: var(--gold-dark);
+  margin: 2.5rem 0;
+}
+
+.social-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.social-link {
+  width: 38px; height: 38px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.social-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--dark-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 0;
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 300;
+  padding: 14px 16px;
+  transition: border-color 0.3s, background 0.3s;
+  outline: none;
+  width: 100%;
+  -webkit-appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold-dark);
+  background: var(--dark-3);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.form-group select option {
+  background: var(--dark-3);
+  color: var(--cream);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.form-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.form-submit {
+  background: var(--gold);
+  color: var(--obsidian);
+  border: none;
+  padding: 18px 40px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+  align-self: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-submit:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.form-submit:active { transform: translateY(0); }
+
+/* Mensaje de éxito */
+.form-success {
+  display: none;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid var(--gold-dark);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.form-success p {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--gold-light);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--dark-2);
+  border-top: 1px solid var(--border-soft);
+  padding: 3rem;
+}
+
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--gold-light);
+  letter-spacing: 0.06em;
+}
+
+.footer-copy {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--gold-light); }
+
+/* ============================================================
+   ANIMACIONES DE ENTRADA
+   ============================================================ */
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  :root { --section-pad: 5rem 1.5rem; }
+
+  nav { padding: 0 1.5rem; }
+
+  .nav-links, .nav-cta { display: none; }
+
+  .nav-toggle { display: flex; }
+
+  #inicio { padding: 8rem 1.5rem 4rem; }
+
+  .hero-stats { left: 1.5rem; gap: 2.5rem; }
+
+  .nosotros-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+  .servicios-header { flex-direction: column; align-items: flex-start; }
+
+  .servicios-grid { grid-template-columns: 1fr; }
+
+  .contacto-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+  .form-row { grid-template-columns: 1fr; }
+
+  .footer-inner { flex-direction: column; text-align: center; }
+
+  .footer-links { justify-content: center; }
+
+  .hero-lines { display: none; }
+
+  .scroll-indicator { display: none; }
+
+  body { cursor: auto; }
+  a, button { cursor: pointer; }
+  .cursor, .cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ===================== NAV ===================== -->
+<nav id="navbar">
+  <a class="nav-logo" href="#inicio">
+    <span class="nav-logo-main">González &amp; Carmona</span>
+    <span class="nav-logo-sub">Abogados — Est. 2004</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a class="nav-cta" href="#contacto">Consulta Inicial</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="inicio">
+  <div class="hero-lines" aria-hidden="true">
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+  </div>
+
+  <!-- Escudo SVG decorativo -->
+  <div class="hero-emblem" aria-hidden="true">
+    <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 10 L190 50 L190 130 Q190 200 100 230 Q10 200 10 130 L10 50 Z"
+            stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+      <path d="M100 30 L175 65 L175 130 Q175 190 100 215 Q25 190 25 130 L25 65 Z"
+            stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.5"/>
+      <line x1="100" y1="30" x2="100" y2="215" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+      <line x1="25" y1="120" x2="175" y2="120" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="100" cy="120" r="30" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.5"/>
+      <text x="100" y="127" text-anchor="middle" font-family="Georgia,serif" font-size="18"
+            fill="#C9A84C" opacity="0.8" font-style="italic">Lex</text>
+    </svg>
+  </div>
+
+  <p class="hero-tag">Despacho Jurídico Especializado</p>
+
+  <h1 class="hero-h1"><em>González</em></h1>
+  <h1 class="hero-h1-sub">y Carmona</h1>
+
+  <p class="hero-desc">
+    Representación legal de excelencia con más de dos décadas de trayectoria.
+    Defendemos sus derechos con rigor, confidencialidad y resultados comprobados.
+  </p>
+
+  <div class="hero-actions">
+    <a class="btn-gold" href="#contacto">Agendar Consulta</a>
+    <a class="btn-outline" href="#servicios">Nuestros Servicios</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">+20</div>
+      <div class="stat-label">Años de Experiencia</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Áreas del Derecho</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Casos Favorables</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" aria-hidden="true">
+    <span class="scroll-text">Desplazar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ORNAMENTO -->
+<div class="ornament-divider">
+  <div class="ornament-diamond"></div>
+</div>
+
+<!-- ===================== NOSOTROS ===================== -->
+<section id="nosotros">
+  <div class="section-eyebrow reveal">El Despacho</div>
+  <h2 class="section-title reveal">Tradición jurídica.<br><em>Visión contemporánea.</em></h2>
+
+  <div class="nosotros-grid">
+    <div class="nosotros-text reveal">
+      <p>
+        González y Carmona Abogados es un despacho de alta especialización fundado
+        sobre los principios de honestidad, compromiso y eficacia jurídica.
+      </p>
+      <p>
+        Nuestro equipo de abogados titulados y certificados ofrece asesoría integral
+        en las ramas más relevantes del derecho mexicano, garantizando a cada cliente
+        una atención personalizada y estratégica.
+      </p>
+      <p>
+        Creemos que el acceso a una defensa jurídica sólida es un derecho fundamental.
+        Por ello, trabajamos con absoluta transparencia, informando a nuestros clientes
+        en cada etapa del proceso.
+      </p>
+
+      <ul class="values-list">
+        <li>Confidencialidad absoluta en cada caso</li>
+        <li>Estrategia legal personalizada y documentada</li>
+        <li>Comunicación directa con el abogado responsable</li>
+        <li>Honorarios claros y sin cargos ocultos</li>
+        <li>Presencia en Ciudad de México y Estado de México</li>
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <div class="nosotros-plaque">
+        <div class="plaque-quote">
+          La justicia no es solo un ideal; es el resultado de una defensa
+          preparada, ética y decidida.
+        </div>
+        <div class="plaque-author">
+          <span>Lic. Roberto González</span>
+          Socio Fundador · González y Carmona
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2004</div>
+          <div class="timeline-desc">Fundación del despacho en Ciudad de México con enfoque en derecho civil y familiar.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2010</div>
+          <div class="timeline-desc">Apertura del área de derecho penal y corporativo. Incorporación de 4 socios especializados.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2018</div>
+          <div class="timeline-desc">Reconocimiento por el Colegio de Abogados como despacho destacado del año.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-desc">20 años consolidando la defensa jurídica de más de 1,200 clientes en todo el país.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORNAMENTO -->
+<div class="ornament-divider">
+  <div class="ornament-diamond"></div>
+</div>
+
+<!-- ===================== SERVICIOS ===================== -->
+<section id="servicios">
+  <div class="inner">
+    <div class="servicios-header">
+      <div>
+        <div class="section-eyebrow reveal">Práctica Legal</div>
+        <h2 class="section-title reveal">Áreas de <em>especialización.</em></h2>
+      </div>
+      <p class="reveal" style="max-width:320px; font-size:14px; color:var(--text-muted); line-height:1.8;">
+        Cada área cuenta con abogados dedicados en exclusiva, garantizando profundidad y actualización constante.
+      </p>
+    </div>
+
+    <div class="servicios-grid">
+
+      <!-- Civil -->
+      <div class="service-card reveal">
+        <div class="service-number">01</div>
+        <div class="service-name">Derecho Civil</div>
+        <p class="service-desc">
+          Asesoría en obligaciones, contratos, responsabilidad civil, sucesiones y bienes raíces.
+        </p>
+        <ul class="service-sub">
+          <li>Contratos y obligaciones</li>
+          <li>Juicios sucesorios y testamentos</li>
+          <li>Compraventa de inmuebles</li>
+          <li>Responsabilidad civil extracontractual</li>
+        </ul>
+      </div>
+
+      <!-- Penal -->
+      <div class="service-card reveal">
+        <div class="service-number">02</div>
+        <div class="service-name">Derecho Penal</div>
+        <p class="service-desc">
+          Defensa técnica ante el sistema acusatorio adversarial. Representación de víctimas e imputados.
+        </p>
+        <ul class="service-sub">
+          <li>Defensa penal integral</li>
+          <li>Medidas cautelares y amparo</li>
+          <li>Representación de víctimas</li>
+          <li>Delitos patrimoniales y financieros</li>
+        </ul>
+      </div>
+
+      <!-- Corporativo -->
+      <div class="service-card reveal">
+        <div class="service-number">03</div>
+        <div class="service-name">Derecho Corporativo</div>
+        <p class="service-desc">
+          Constitución de sociedades, due diligence, fusiones, adquisiciones y gobierno corporativo.
+        </p>
+        <ul class="service-sub">
+          <li>Constitución y fusión de empresas</li>
+          <li>Contratos mercantiles</li>
+          <li>Due diligence jurídico</li>
+          <li>Protección de propiedad intelectual</li>
+        </ul>
+      </div>
+
+      <!-- Laboral -->
+      <div class="service-card reveal">
+        <div class="service-number">04</div>
+        <div class="service-name">Derecho Laboral</div>
+        <p class="service-desc">
+          Representación de trabajadores y empresas ante el TTABO y Juntas de Conciliación.
+        </p>
+        <ul class="service-sub">
+          <li>Demandas por despido injustificado</li>
+          <li>Contratos colectivos e individuales</li>
+          <li>Seguridad social e IMSS</li>
+          <li>Auditorías laborales empresariales</li>
+        </ul>
+      </div>
+
+      <!-- Familiar -->
+      <div class="service-card reveal">
+        <div class="service-number">05</div>
+        <div class="service-name">Derecho Familiar</div>
+        <p class="service-desc">
+          Acompañamiento humano y jurídico en divorcios, custodia, alimentos y adopciones.
+        </p>
+        <ul class="service-sub">
+          <li>Divorcio y separación de bienes</li>
+          <li>Custodia y régimen de visitas</li>
+          <li>Pensión alimenticia</li>
+          <li>Adopción y tutela</li>
+        </ul>
+      </div>
+
+      <!-- CTA card -->
+      <div class="service-card reveal" style="display:flex; flex-direction:column; justify-content:center; align-items:flex-start; background:var(--dark-3);">
+        <div class="section-eyebrow" style="margin-bottom:1rem;">¿No encuentra su caso?</div>
+        <p style="font-family:var(--font-serif); font-size:20px; font-weight:300; color:var(--cream); line-height:1.5; margin-bottom:2rem;">
+          Contáctenos para una evaluación gratuita de su situación legal.
+        </p>
+        <a class="btn-gold" href="#contacto">Consulta Gratuita</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORNAMENTO -->
+<div class="ornament-divider" style="background:var(--dark-1); padding:0 3rem;">
+  <div class="ornament-diamond"></div>
+</div>
+
+<!-- ===================== CONTACTO ===================== -->
+<section id="contacto">
+  <div class="section-eyebrow reveal">Contáctenos</div>
+  <h2 class="section-title reveal">Comience hoy<br>su <em>defensa legal.</em></h2>
+
+  <div class="contacto-grid">
+    <div class="reveal">
+      <h3 class="contact-info-title">
+        Estamos listos para escucharle y orientarle.
+      </h3>
+
+      <div class="contact-detail">
+        <div class="contact-detail-label">Teléfono</div>
+        <div class="contact-detail-val">
+          <a href="tel:+525512345678">+52 55 1234 5678</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-label">Correo Electrónico</div>
+        <div class="contact-detail-val">
+          <a href="mailto:contacto@gonzalezcarmona.mx">contacto@gonzalezcarmona.mx</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-label">Dirección</div>
+        <div class="contact-detail-val">
+          Av. Paseo de la Reforma 180, Piso 12<br>
+          Colonia Juárez, Ciudad de México, C.P. 06600
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-label">Horario de Atención</div>
+        <div class="contact-detail-val">
+          Lunes a Viernes · 9:00 – 19:00 h<br>
+          Sábados · 10:00 – 14:00 h
+        </div>
+      </div>
+
+      <div class="contact-divider"></div>
+
+      <p style="font-size:13px; color:var(--text-muted); line-height:1.8;">
+        Primera consulta sin costo. Absoluta confidencialidad garantizada
+        bajo el secreto profesional del abogado.
+      </p>
+
+      <div class="social-links">
+        <a class="social-link" href="#" title="LinkedIn">in</a>
+        <a class="social-link" href="#" title="Facebook">f</a>
+        <a class="social-link" href="#" title="Twitter/X">𝕏</a>
+      </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="reveal">
+      <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. María López" required>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono *</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="55 0000 0000" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electrónico *</label>
+          <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="area">Área legal de interés *</label>
+          <select id="area" name="area" required>
+            <option value="" disabled selected>Seleccione una área</option>
+            <option value="civil">Derecho Civil</option>
+            <option value="penal">Derecho Penal</option>
+            <option value="corporativo">Derecho Corporativo</option>
+            <option value="laboral">Derecho Laboral</option>
+            <option value="familiar">Derecho Familiar</option>
+            <option value="otro">Otro / No estoy seguro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Describa brevemente su caso *</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Cuéntenos los detalles principales de su situación legal para orientarle mejor..." required></textarea>
+        </div>
+
+        <p class="form-note">
+          * Campos obligatorios. Su información está protegida bajo nuestra
+          política de privacidad y secreto profesional.
+        </p>
+
+        <button type="submit" class="form-submit">Enviar Consulta →</button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <p>✦ Consulta recibida con éxito</p>
+        <p style="font-size:14px; color:var(--cream-muted); margin-top:1rem; font-family:var(--font-sans); font-weight:300;">
+          Nos comunicaremos con usted en un plazo máximo de 24 horas hábiles.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">González &amp; Carmona · Abogados</div>
+    <p class="footer-copy">
+      © 2024 González y Carmona Abogados, S.C. · Todos los derechos reservados.<br>
+      Cédula Profesional registrada ante la SEP y el Colegio de Abogados de México.
+    </p>
+    <ul class="footer-links">
+      <li><a href="#">Aviso de Privacidad</a></li>
+      <li><a href="#">Términos de Uso</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- ===================== JS ===================== -->
+<script>
+/* ---------- Cursor personalizado ---------- */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .service-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width  = '18px';
+    cursor.style.height = '18px';
+    ring.style.width    = '56px';
+    ring.style.height   = '56px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width  = '10px';
+    cursor.style.height = '10px';
+    ring.style.width    = '38px';
+    ring.style.height   = '38px';
+  });
+});
+
+/* ---------- Navbar scroll ---------- */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ---------- Reveal on scroll ---------- */
+const revealEls = document.querySelectorAll('.reveal');
+const observer  = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.08 + 's';
+  observer.observe(el);
+});
+
+/* ---------- Nav mobile ---------- */
+const toggle = document.getElementById('navToggle');
+toggle.addEventListener('click', () => {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.cssText = 'display:flex; flex-direction:column; position:fixed; top:72px; left:0; right:0; background:rgba(10,10,10,0.97); padding:2rem 1.5rem; gap:1.5rem; border-bottom:1px solid rgba(201,168,76,0.15);';
+  }
+});
+
+/* ---------- Formulario ---------- */
+function handleSubmit(e) {
+  e.preventDefault();
+  const form    = document.getElementById('contactForm');
+  const success = document.getElementById('formSuccess');
+  form.style.display    = 'none';
+  success.style.display = 'block';
+}
+
+/* ---------- Smooth scroll nav ---------- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const offset = document.getElementById('navbar').offsetHeight;
+    window.scrollTo({
+      top: target.getBoundingClientRect().top + window.scrollY - offset,
+      behavior: 'smooth'
+    });
+    /* Cierra menú móvil */
+    const links = document.querySelector('.nav-links');
+    if (window.innerWidth < 900) links.style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
